@@ -1,26 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #930011;
+  --color-primary-container: #c0001a;
+  --color-secondary: #755b00;
+  --color-secondary-container: #fed977;
+  --color-secondary-fixed: #ffe08f;
+  --color-secondary-fixed-dim: #e6c364;
+  --color-background: #f8f9fb;
+  --color-surface: #f8f9fb;
+  --color-surface-container-low: #f3f4f6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e7e8ea;
+  --color-surface-container-highest: #e1e2e4;
+  --color-surface-dim: #d9dadc;
+  --color-surface-variant: #e1e2e4;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #5c3f3d;
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-on-background: #191c1e;
+  --color-on-secondary-fixed: #241a00;
+  --color-on-secondary-fixed-variant: #584400;
+  --color-on-secondary-container: #785d00;
+  --color-outline: #916f6c;
+  --color-outline-variant: #e6bdb9;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-inverse-surface: #2e3132;
+  --color-inverse-on-surface: #f0f1f3;
+
+  --spacing-container-margin: 20px;
+  --spacing-gutter: 16px;
+  --spacing-base: 8px;
+  --spacing-xs: 4px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --font-sans: 'Manrope', sans-serif;
+
+  /* Standard Tailwind Width Overrides (Prevents fallback to spacing scale for max-w-[size]) */
+  --width-xs: 20rem;
+  --width-sm: 24rem;
+  --width-md: 28rem;
+  --width-lg: 32rem;
+  --width-xl: 36rem;
+  --width-2xl: 42rem;
+  --width-3xl: 48rem;
+  --width-4xl: 56rem;
+  --width-5xl: 64rem;
+  --width-6xl: 72rem;
+  --width-7xl: 80rem;
+
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+  --max-width-2xl: 42rem;
+  --max-width-3xl: 48rem;
+  --max-width-4xl: 56rem;
+  --max-width-5xl: 64rem;
+  --max-width-6xl: 72rem;
+  --max-width-7xl: 80rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom UI Utilities */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
+.ambient-shadow {
+  box-shadow: 0 4px 16px 0 rgba(46, 49, 50, 0.08);
+}
+
+.premium-shadow {
+  box-shadow: 0 4px 16px 0 rgba(46, 49, 50, 0.08);
+}
+
+.hero-gradient {
+  background: linear-gradient(to bottom, rgba(25, 28, 30, 0.4) 0%, rgba(25, 28, 30, 0.8) 100%);
+}
+
+.scrim-blur {
+  backdrop-filter: blur(8px);
+  background-color: rgba(25, 28, 30, 0.4);
+}
+
+.input-focus-gold:focus {
+  outline: none;
+  border: 1px solid #755b00; /* Gold brand accent */
+  box-shadow: 0 0 0 1px #755b00;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e1e2e4;
+  border-radius: 10px;
+}
+
+@keyframes pulse-gold {
+  0% { box-shadow: 0 0 0 0 rgba(254, 217, 119, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(254, 217, 119, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(254, 217, 119, 0); }
+}
+
+.status-preparing {
+  animation: pulse-gold 2s infinite;
+}
+
+.success-checkmark-animation {
+  animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Global Custom Configurations */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Manrope', sans-serif;
+  background-color: #f8f9fb;
+  color: #191c1e;
+  min-height: max(884px, 100dvh);
 }

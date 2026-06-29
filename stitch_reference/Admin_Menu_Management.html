@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Genesis Eats | Menu Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "surface": "#f8f9fb",
+                        "secondary-container": "#fed977",
+                        "error-container": "#ffdad6",
+                        "outline": "#916f6c",
+                        "surface-dim": "#d9dadc",
+                        "on-secondary-fixed-variant": "#584400",
+                        "tertiary": "#3d4757",
+                        "on-tertiary-fixed-variant": "#3d4756",
+                        "surface-container-low": "#f3f4f6",
+                        "tertiary-fixed": "#d9e3f6",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#bdc7d9",
+                        "surface-tint": "#c0001a",
+                        "primary-fixed": "#ffdad6",
+                        "inverse-primary": "#ffb3ad",
+                        "on-primary-fixed": "#410003",
+                        "primary": "#930011",
+                        "primary-container": "#c0001a",
+                        "on-surface-variant": "#5c3f3d",
+                        "on-tertiary-container": "#cfd9ec",
+                        "on-primary-fixed-variant": "#930011",
+                        "on-secondary-container": "#785d00",
+                        "secondary": "#755b00",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb3ad",
+                        "on-primary-container": "#ffcdc8",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-tertiary-fixed": "#121c2a",
+                        "background": "#f8f9fb",
+                        "surface-bright": "#f8f9fb",
+                        "secondary-fixed": "#ffe08f",
+                        "surface-container-high": "#e7e8ea",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#edeef0",
+                        "surface-variant": "#e1e2e4",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#e6c364",
+                        "outline-variant": "#e6bdb9",
+                        "tertiary-container": "#555f6f",
+                        "on-surface": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "container-margin": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "display-lg-mobile": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f8f9fb;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e2e4;
+            border-radius: 10px;
+        }
+        .menu-row:hover {
+            background-color: rgba(243, 244, 246, 0.5);
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #755b00;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: #755b00;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background overflow-hidden h-screen flex">
+<!-- Navigation Drawer (Shared Component Anchor) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-full z-40 h-full w-72 bg-inverse-surface shadow-md text-surface transition-all duration-300">
+<!-- Drawer Header -->
+<div class="px-xl py-xl border-b border-surface-variant/10">
+<h1 class="font-headline-md text-headline-md text-secondary-fixed tracking-tight">GENESIS EATS</h1>
+<div class="mt-xl flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of an executive chef in a white double-breasted coat against a warm, softly lit kitchen background. The image has a premium, high-contrast aesthetic with deep shadows and golden highlights, reflecting the Genesis Eats brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjRzQOBF2bkU0QeJgIr81VOK5JMNgeqE6I1bQjANDE86otnRf61CPAGmUGHpVRYBz3Ug4g1ixjAA7TTXBH3rEr5anuLNIBVEVmKqFSgSLreM8vJ-Wn8QLG7pQkt_M6L6no4NECcayw1QiiZclzqxITb0e-qOqLxNJFSQh2uHcrDSnMYqqskgzOxTsuhbeuIuqpsy69-rXY3TcWn3QdWU4ARpaRvMi1ENLhM_mrbhMkUfgrUQgp95uk5Hzl3EpdZeLzkU7f4glAhKw"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-surface">Executive Chef</p>
+<p class="text-xs text-surface-variant/60 font-medium uppercase tracking-widest">Genesis Admin</p>
+</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="flex-1 mt-lg px-md overflow-y-auto custom-scrollbar">
+<ul class="space-y-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-surface-variant group-hover:text-surface">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-secondary-fixed font-bold bg-secondary-fixed/10 rounded-r-full border-l-4 border-secondary-fixed transition-transform Active: translate-x-1" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label-md text-label-md">Menu Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-surface-variant group-hover:text-surface">list_alt</span>
+<span class="font-label-md text-label-md">Order Queue</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-surface-variant group-hover:text-surface">group</span>
+<span class="font-label-md text-label-md">Staff Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-surface-variant group-hover:text-surface">payments</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Sidebar Footer -->
+<div class="p-lg border-t border-surface-variant/10">
+<button class="flex items-center gap-md w-full px-md py-sm text-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest">Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-72 h-full flex flex-col overflow-hidden bg-surface">
+<!-- Top App Bar (Shared Component Anchor) -->
+<header class="h-20 bg-primary flex justify-between items-center px-container-margin shadow-sm z-30">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-primary md:hidden">menu</span>
+<h2 class="font-headline-md text-headline-md text-on-primary">Menu Management</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-primary/60">search</span>
+<input class="bg-on-primary/10 border-none rounded-full pl-10 pr-4 py-2 text-on-primary placeholder:text-on-primary/60 focus:ring-2 focus:ring-secondary-fixed transition-all w-64" placeholder="Search items..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-primary hover:bg-on-primary/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-primary hover:bg-on-primary/10 transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-container-margin custom-scrollbar">
+<!-- Dashboard Controls -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md mb-xl">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Catering Catalog</h3>
+<p class="text-body-md text-on-surface-variant">Manage your high-end culinary selections and availability.</p>
+</div>
+<button class="bg-secondary text-on-secondary px-lg py-sm rounded-lg font-bold flex items-center gap-sm shadow-sm hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed transition-all active:scale-95 duration-100">
+<span class="material-symbols-outlined">add</span>
+<span>+ Add New Item</span>
+</button>
+</div>
+<!-- Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_0_rgba(46,49,50,0.08)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container border-b border-surface-variant/10">
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Image</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Name</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Category</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Price</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Availability</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/10">
+<!-- Menu Item 1 -->
+<tr class="menu-row transition-colors duration-200">
+<td class="px-lg py-md">
+<div class="w-16 h-12 rounded-lg bg-surface-container-high overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A top-down macro shot of a pan-seared Wagyu beef slider with caramelized onions and aged cheddar. The lighting is dramatic and warm, emphasizing the textures of the brioche bun and the succulent meat. Set against a dark, slate-grey plate to evoke luxury and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbyCINe_5RGvm7q2rgdJc4XP6eUkBNV-6tRLq42G-GURGpU-NqdsfaP8MIYDYJ6Lx5WX8JBUCfLChgplUa5aY_rsD8P6LUkkIMLZfNJSAGSKal1cw-QragQnPYp06-ts-MPgEIckcF26ryHJzR5D9m9h_92PQ8su6ilCgwufWi_K7Um2ejYpau-s2vF7FxnxUrqDs_qD3T4x3budrfS2AKPNlSJFAAnw2sTh0mrPIUKeRuCXteK9l_f7n6Wn6vVU6ShGKrP7zpvpw"/>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-label-md text-label-md text-on-surface">Signature Wagyu Sliders</p>
+<p class="text-xs text-on-surface-variant/70">Truffle aioli, micro-greens</p>
+</td>
+<td class="px-lg py-md">
+<span class="inline-block px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[10px] uppercase tracking-widest border border-outline-variant/30">Hors D'oeuvres</span>
+</td>
+<td class="px-lg py-md font-label-md text-label-md text-on-surface">$128.00 <span class="text-[10px] text-on-surface-variant font-normal">/ doz</span></td>
+<td class="px-lg py-md">
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+</div></td></tr></tbody></table></div></div></div></main></body></html>

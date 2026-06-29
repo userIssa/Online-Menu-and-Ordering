@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Group Cart - Genesis Eats</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-surface": "#2e3132",
+                "surface": "#f8f9fb",
+                "secondary-container": "#fed977",
+                "error-container": "#ffdad6",
+                "outline": "#916f6c",
+                "surface-dim": "#d9dadc",
+                "on-secondary-fixed-variant": "#584400",
+                "tertiary": "#3d4757",
+                "on-tertiary-fixed-variant": "#3d4756",
+                "surface-container-low": "#f3f4f6",
+                "tertiary-fixed": "#d9e3f6",
+                "on-secondary-fixed": "#241a00",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-fixed-dim": "#bdc7d9",
+                "surface-tint": "#c0001a",
+                "primary-fixed": "#ffdad6",
+                "inverse-primary": "#ffb3ad",
+                "on-primary-fixed": "#410003",
+                "primary": "#930011",
+                "primary-container": "#c0001a",
+                "on-surface-variant": "#5c3f3d",
+                "on-tertiary-container": "#cfd9ec",
+                "on-primary-fixed-variant": "#930011",
+                "on-secondary-container": "#785d00",
+                "secondary": "#755b00",
+                "on-background": "#191c1e",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#ffb3ad",
+                "on-primary-container": "#ffcdc8",
+                "surface-container-highest": "#e1e2e4",
+                "on-tertiary-fixed": "#121c2a",
+                "background": "#f8f9fb",
+                "surface-bright": "#f8f9fb",
+                "secondary-fixed": "#ffe08f",
+                "surface-container-high": "#e7e8ea",
+                "on-error": "#ffffff",
+                "inverse-on-surface": "#f0f1f3",
+                "on-primary": "#ffffff",
+                "error": "#ba1a1a",
+                "on-secondary": "#ffffff",
+                "surface-container": "#edeef0",
+                "surface-variant": "#e1e2e4",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed-dim": "#e6c364",
+                "outline-variant": "#e6bdb9",
+                "tertiary-container": "#555f6f",
+                "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "lg": "24px",
+                "xl": "32px",
+                "gutter": "16px",
+                "xs": "4px",
+                "md": "16px",
+                "sm": "12px",
+                "container-margin": "20px",
+                "base": "8px"
+            },
+            "fontFamily": {
+                "headline-sm": ["Manrope"],
+                "headline-md": ["Manrope"],
+                "display-lg": ["Manrope"],
+                "body-md": ["Manrope"],
+                "label-md": ["Manrope"],
+                "display-lg-mobile": ["Manrope"],
+                "body-lg": ["Manrope"],
+                "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f8f9fb;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .premium-shadow {
+            box-shadow: 0 4px 16px 0 rgba(46, 49, 50, 0.08);
+        }
+        .btn-active:active {
+            transform: scale(0.95);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen pb-40">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-20 bg-primary dark:bg-primary-container shadow-sm">
+<div class="flex items-center gap-4">
+<button class="text-on-primary dark:text-on-primary-container btn-active">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg-mobile tracking-tighter text-on-primary dark:text-on-primary-container">GENESIS EATS</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-primary dark:text-on-primary-container btn-active relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-secondary-fixed text-on-secondary-fixed text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">4</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-24 px-container-margin max-w-2xl mx-auto">
+<!-- Group Status Section -->
+<section class="mb-xl flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Table 14</h2>
+<p class="font-body-md text-on-surface-variant">Gathering items for your group</p>
+</div>
+<div class="bg-secondary-fixed px-4 py-2 rounded-full flex items-center gap-2 premium-shadow transition-all hover:brightness-95 cursor-pointer">
+<span class="font-label-md text-on-secondary-fixed">Join Code: GE-782</span>
+<span class="material-symbols-outlined text-[18px] text-on-secondary-fixed">content_copy</span>
+</div>
+</div>
+</section>
+<!-- Bento Group Layout -->
+<div class="grid grid-cols-1 gap-lg">
+<!-- John's Items -->
+<div class="bg-surface-container-lowest p-md rounded-xl premium-shadow border border-surface-container">
+<div class="flex items-center gap-3 mb-md">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly man with short dark hair and a warm smile, set against a blurred background of a high-end restaurant with warm gold lighting and deep red accents, expressing premium hospitality aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyLuGhHSGSPG8NpyrmFQ8ctC7rFVzzAQPuGFlGxalHtsvE91Ggzoj93ZoyfCwciyhxaalTl0ea4XbQramAjRbvfjA-qv_G1ayTDOLjoyWbJ3W0Y_uOABBL99AH5nAXV90ikNsVwWhhZZchxwWpuFEJC15VPQXTqzfqFfUK4EKK97aD_1W648FAEb1AJJGH2kFcY3Ubk6x--L9plohBR8fsrwZmY1g-rfDsxTET7q9zj0ZshDAMcyzgFewQH_u4P4e-7hX0GFGsSXQ"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">John's Items</h3>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between items-center py-sm border-b border-surface-container">
+<div class="flex gap-4 items-center">
+<span class="font-label-md text-primary bg-primary-fixed px-2 py-1 rounded">1x</span>
+<div>
+<p class="font-label-md text-on-surface">Wagyu Truffle Burger</p>
+<p class="text-label-sm text-on-surface-variant italic">Medium Rare</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface">$28.00</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-surface-container">
+<div class="flex gap-4 items-center">
+<span class="font-label-md text-primary bg-primary-fixed px-2 py-1 rounded">1x</span>
+<div>
+<p class="font-label-md text-on-surface">Truffle Parmesan Fries</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface">$12.00</span>
+</div>
+<div class="flex justify-between items-center pt-sm">
+<div class="flex gap-4 items-center">
+<span class="font-label-md text-primary bg-primary-fixed px-2 py-1 rounded">1x</span>
+<div>
+<p class="font-label-md text-on-surface">Sparkling Water</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface">$5.00</span>
+</div>
+</div>
+</div>
+<!-- Sarah's Items (My Items) -->
+<div class="bg-surface-container-lowest p-md rounded-xl premium-shadow border-2 border-secondary-fixed">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A bright and professional portrait of a woman with auburn hair and a gentle smile, illuminated by soft golden hour lighting in a minimalist, upscale dining environment. The overall mood is warm, authoritative, and sophisticated, matching the Genesis Eats brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAaZOseyDF3YlSY3qscTDLOR0FbFH-CGoElKUaZ0c4vFt5ahCwU84NgpH_fgVhh25JOyJ6WlBlSeSxQhuhIE5x2Fa_fZfaNdwbfLlVwc3zz1RDY92auNJGquOZoQ9hYaoxgOKUlobxsC2c9poE47xUZktG-pLoNamh1LurqOJXB8SYf85pnkWQ0Zw3yz8LFazlQp1DVvUk0m_qIAoJZgbGTTsbjbIXS_TYPjtTJSsJk9XVfylK0afeYwj4BuK2fj_EuFDpJk_lzio"/>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sarah's Items</h3>
+<span class="text-[10px] uppercase font-bold tracking-widest text-primary">Your Selections</span>
+</div>
+</div>
+<button class="text-primary btn-active">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between items-center py-sm border-b border-surface-container">
+<div class="flex gap-4 items-center">
+<span class="font-label-md text-primary bg-primary-fixed px-2 py-1 rounded">1x</span>
+<div>
+<p class="font-label-md text-on-surface">Pan-Seared Scallops</p>
+<div class="flex gap-1 mt-1">
+<span class="bg-surface-container text-label-sm px-2 rounded">GF</span>
+</div>
+</div>
+</div>
+<span class="font-label-md text-on-surface">$32.00</span>
+</div>
+<div class="flex justify-between items-center pt-sm">
+<div class="flex gap-4 items-center">
+<span class="font-label-md text-primary bg-primary-fixed px-2 py-1 rounded">1x</span>
+<div>
+<p class="font-label-md text-on-surface">Pinot Noir Glass</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface">$13.00</span>
+</div>
+</div>
+</div>
+<!-- Mike's Items -->
+<div class="bg-surface-container-lowest p-md rounded-xl premium-shadow border border-surface-container opacity-80">
+<div class="flex items-center gap-3 mb-md">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a young professional man wearing a dark charcoal polo shirt, looking thoughtfully into the distance. The setting is a contemporary corporate lounge with warm wood accents and ambient golden lighting, reflecting a sense of precision and upscale casual lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt3aSuA6kD7UObf2Vwh9KtjTVcosWeHbYVSeHdBcHb4z0jQTFV_TdEaP9ak-oRX1mFWhiZmGA9MzhbPTRqMICxW3s4cwkcJxjni911G5er4eExFTh7bPQkLKKh5sLYIvcxOdXkERdgtSMuy2QhYWpA3OTp0UdHAYxLBzwXvcnuUMcywG90MM8C8cJUNvNrc8PsEgcqTKpza_GUJXHHw2Zu_fpT5Wpd9KlWBCti31ahqA1hrO-tMn1EYKbWwISzxZ1FxEHNKbjZWUk"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mike's Items</h3>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between items-center py-sm">
+<div class="flex gap-4 items-center">
+<span class="font-label-md text-primary bg-primary-fixed px-2 py-1 rounded">1x</span>
+<div>
+<p class="font-label-md text-on-surface">Lobster Bisque</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface">$18.00</span>
+</div>
+<div class="flex justify-between items-center pt-sm">
+<div class="flex gap-4 items-center">
+<span class="font-label-md text-primary bg-primary-fixed px-2 py-1 rounded">1x</span>
+<div>
+<p class="font-label-md text-on-surface">Caesar Salad</p>
+</div>
+</div>
+<span class="font-label-md text-on-surface">$12.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary Details -->
+<section class="mt-xl p-md bg-surface-container rounded-xl">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-body-md text-on-surface-variant">Subtotal</span>
+<span class="font-label-md text-on-surface">$120.00</span>
+</div>
+<div class="flex justify-between items-center mb-sm">
+<span class="font-body-md text-on-surface-variant">Service Fee (10%)</span>
+<span class="font-label-md text-on-surface">$12.00</span>
+</div>
+<div class="flex justify-between items-center pt-sm border-t border-outline-variant">
+<span class="font-headline-sm text-headline-sm text-on-surface">Cart Total</span>
+<span class="font-headline-sm text-headline-sm text-primary">$132.00</span>
+</div>
+</section>
+</main>
+<!-- Bottom Sticky Payment Section -->
+<section class="fixed bottom-0 w-full z-50 bg-surface dark:bg-inverse-surface rounded-t-xl shadow-[0_-4px_16px_0_rgba(46,49,50,0.12)] p-container-margin">
+<div class="max-w-2xl mx-auto flex flex-col gap-md">
+<!-- Price Summary -->
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-widest">My Personal Total</span>
+<span class="font-headline-md text-headline-md text-on-surface">$45.00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-widest text-right">Full Table Total</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">$132.00</span>
+</div>
+</div>
+<!-- CTA Buttons -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Secondary CTA: Pay My Items -->
+<button class="h-14 border-2 border-primary text-primary font-bold rounded-xl flex items-center justify-center btn-active transition-all hover:bg-primary-fixed/20">
+                    Pay My Items
+                </button>
+<!-- Primary CTA: Pay Full Cart -->
+<button class="h-14 bg-secondary-fixed text-on-secondary-fixed font-extrabold rounded-xl flex items-center justify-center premium-shadow btn-active transition-all hover:brightness-95">
+                    Pay Full Cart
+                </button>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation Bar (Hidden if on Task-Focused Screen, but we keep for context if user navigates back) -->
+<nav class="fixed bottom-0 w-full z-40 flex justify-around items-center px-4 py-2 pb-safe bg-surface border-t border-surface-container opacity-0 pointer-events-none">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-sm text-label-sm">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for the Join Code copy
+        document.querySelector('.bg-secondary-fixed').addEventListener('click', function() {
+            const btn = this;
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = `
+                <span class="font-label-md text-on-secondary-fixed">Copied!</span>
+                <span class="material-symbols-outlined text-[18px] text-on-secondary-fixed">check</span>
+            `;
+            setTimeout(() => {
+                btn.innerHTML = originalHtml;
+            }, 2000);
+        });
+
+        // Tap interactions for items
+        document.querySelectorAll('.border-b, .pt-sm').forEach(item => {
+            item.addEventListener('touchstart', function() {
+                this.classList.add('bg-surface-container-low');
+            });
+            item.addEventListener('touchend', function() {
+                setTimeout(() => {
+                    this.classList.remove('bg-surface-container-low');
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

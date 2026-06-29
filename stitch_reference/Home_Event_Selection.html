@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Genesis Eats | Event Selection</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3132",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#fed977",
+                    "error-container": "#ffdad6",
+                    "outline": "#916f6c",
+                    "surface-dim": "#d9dadc",
+                    "on-secondary-fixed-variant": "#584400",
+                    "tertiary": "#3d4757",
+                    "on-tertiary-fixed-variant": "#3d4756",
+                    "surface-container-low": "#f3f4f6",
+                    "tertiary-fixed": "#d9e3f6",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc7d9",
+                    "surface-tint": "#c0001a",
+                    "primary-fixed": "#ffdad6",
+                    "inverse-primary": "#ffb3ad",
+                    "on-primary-fixed": "#410003",
+                    "primary": "#930011",
+                    "primary-container": "#c0001a",
+                    "on-surface-variant": "#5c3f3d",
+                    "on-tertiary-container": "#cfd9ec",
+                    "on-primary-fixed-variant": "#930011",
+                    "on-secondary-container": "#785d00",
+                    "secondary": "#755b00",
+                    "on-background": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "on-primary-container": "#ffcdc8",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-tertiary-fixed": "#121c2a",
+                    "background": "#f8f9fb",
+                    "surface-bright": "#f8f9fb",
+                    "secondary-fixed": "#ffe08f",
+                    "surface-container-high": "#e7e8ea",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#edeef0",
+                    "surface-variant": "#e1e2e4",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#e6c364",
+                    "outline-variant": "#e6bdb9",
+                    "tertiary-container": "#555f6f",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "container-margin": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      body {
+        font-family: 'Manrope', sans-serif;
+        background-color: #f8f9fb;
+      }
+      .ambient-shadow {
+        box-shadow: 0 4px 16px 0 rgba(46, 49, 50, 0.08);
+      }
+      .hero-gradient {
+        background: linear-gradient(to bottom, rgba(25, 28, 30, 0.4) 0%, rgba(25, 28, 30, 0.8) 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-20 bg-primary dark:bg-primary-container shadow-sm">
+<div class="flex items-center gap-md">
+<button class="text-on-primary dark:text-on-primary-container active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+<span class="font-display-lg text-display-lg-mobile md:text-headline-md tracking-tighter text-on-primary dark:text-on-primary-container">GENESIS EATS</span>
+</div>
+<div class="hidden md:flex gap-xl">
+<a class="font-label-md text-label-md text-secondary-fixed dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary-fixed transition-colors duration-200" href="#">Menu</a>
+<a class="font-label-md text-label-md text-on-primary/80 dark:text-on-primary-container/80 hover:text-secondary-fixed transition-colors duration-200" href="#">Cart</a>
+<a class="font-label-md text-label-md text-on-primary/80 dark:text-on-primary-container/80 hover:text-secondary-fixed transition-colors duration-200" href="#">Orders</a>
+<a class="font-label-md text-label-md text-on-primary/80 dark:text-on-primary-container/80 hover:text-secondary-fixed transition-colors duration-200" href="#">Admin</a>
+</div>
+<button class="text-on-primary dark:text-on-primary-container active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[32px]">shopping_bag</span>
+</button>
+</header>
+<main class="pt-20 pb-24 md:pb-0">
+<!-- Hero Section -->
+<section class="relative w-full h-[618px] md:h-[707px] overflow-hidden">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="A high-end, luxury culinary spread featuring artisanal appetizers like wagyu beef sliders, seared scallops with gold leaf, and vibrant microgreens. The lighting is dramatic and moody, with warm golden spotlights highlighting the textures of the food against a dark charcoal stone surface. The aesthetic is sophisticated, upscale casual, with deep reds and gold accents reflecting the Genesis Eats brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqjD71UDBiBTjt9hgPJC0SGO2vgxbWxbbgpQsBzV9tFY4k94dpPFFrA_xjv6B4jKwl9t9eu5A1_EcLPkeMf2f8IOVf9_2vqTiItyMS6Vs_ic9Y3vf-m04tSu7LxxrSN_dRloPo7PrrMWYDAQXVoPZkIp8Fs5_cVhdUpz3fn93Nj-oA3XnC8uMTthUgfv8CSa6VgDTeAUh2qsQpdwMs3U5-Yzr9SuyhNyAhDOb19XyVd8MNq4vnPzLWM-qubcqhJRb_AwLbVXbOZm0')">
+</div>
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="relative h-full flex flex-col justify-end px-container-margin pb-xl max-w-5xl mx-auto">
+<div class="space-y-sm">
+<p class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-widest">Premium Catering Selection</p>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary">Welcome to Genesis Eats</h1>
+<h2 class="font-headline-md text-headline-md text-on-primary/90 opacity-90">Corporate Gala - Oct 15</h2>
+</div>
+<div class="mt-lg">
+<button class="bg-secondary-fixed text-on-secondary-fixed font-headline-sm text-headline-sm px-xl py-md rounded-lg active:scale-95 transition-transform duration-200 shadow-lg flex items-center gap-sm">
+                        View Menu
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Featured Event Details -->
+<section class="px-container-margin py-xl max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Large Focus Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl ambient-shadow p-lg border border-surface-variant/50">
+<div class="flex flex-col md:flex-row gap-lg">
+<div class="md:w-1/3 h-48 md:h-auto rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional executive chef in a crisp white uniform meticulously plating a gourmet dessert with gold leaf and fresh raspberries. The background is a clean, modern commercial kitchen with soft ambient light, evoking a sense of culinary authority and precision. The color palette emphasizes whites and warm wood tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAITWtGXpSNsnfooORpYAmk9lXO5tUYV12d0UO5dBx4BFgTFE6vqbkCqdy71MJkCciXZWc5p8M_1tpyNZXkDmUwqF5U65Wov-euQ35KJu2NbaE-f26sdANINAVv3vs6arqUvkuspWGcq4zygzaa11J8j0SHRzGlGAyqzo7sJnteJ5SvCqVJTdIsWSmMuT8T81MT24TWgDyQcEH9XOdtrBfsIjHP1pmcAyZ7vFuwZBlW8lcJyi9QZqHtt-n7Luc-bKYG0UAST0MK3Uo"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="text-primary font-label-sm text-label-sm uppercase tracking-wider mb-xs">Featured Services</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Exclusive Chef's Table</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Experience a bespoke culinary journey curated by our Executive Chef. Perfect for high-stakes corporate dining and intimate board meetings where precision meets passion.</p>
+<div class="flex gap-sm mt-md">
+<span class="bg-surface-container text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm">Wine Pairing</span>
+<span class="bg-surface-container text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm">Private Waitstaff</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Small Interactive Card -->
+<div class="md:col-span-4 glass-card rounded-xl ambient-shadow p-lg border border-primary/10 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-[40px] mb-sm" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<h3 class="font-headline-sm text-headline-sm">Event Logistics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Your event details are synchronized with our kitchen real-time.</p>
+</div>
+<div class="mt-lg pt-md border-t border-surface-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-label-md text-label-md">Grand Ballroom, Level 4</span>
+</div>
+</div>
+</div>
+<!-- Horizontal Service Strip -->
+<div class="md:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="bg-white p-md rounded-xl ambient-shadow text-center flex flex-col items-center hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-xs">restaurant</span>
+<span class="font-label-md text-label-md">Canape Selection</span>
+</div>
+<div class="bg-white p-md rounded-xl ambient-shadow text-center flex flex-col items-center hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-xs">local_bar</span>
+<span class="font-label-md text-label-md">Signature Drinks</span>
+</div>
+<div class="bg-white p-md rounded-xl ambient-shadow text-center flex flex-col items-center hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-xs">cake</span>
+<span class="font-label-md text-label-md">Patisserie</span>
+</div>
+<div class="bg-white p-md rounded-xl ambient-shadow text-center flex flex-col items-center hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-xs">eco</span>
+<span class="font-label-md text-label-md">Organic Roots</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface dark:bg-inverse-surface shadow-[0_-4px_16px_0_rgba(46,49,50,0.08)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-sm text-label-sm">Menu</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-low active:scale-90 duration-200">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-low active:scale-90 duration-200">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-low active:scale-90 duration-200">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm">Admin</span>
+</button>
+</nav>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.96)';
+            });
+            btn.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple scroll effect for top app bar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-opacity-95', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('bg-opacity-95', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmed - Genesis Eats</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3132",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#fed977",
+                    "error-container": "#ffdad6",
+                    "outline": "#916f6c",
+                    "surface-dim": "#d9dadc",
+                    "on-secondary-fixed-variant": "#584400",
+                    "tertiary": "#3d4757",
+                    "on-tertiary-fixed-variant": "#3d4756",
+                    "surface-container-low": "#f3f4f6",
+                    "tertiary-fixed": "#d9e3f6",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc7d9",
+                    "surface-tint": "#c0001a",
+                    "primary-fixed": "#ffdad6",
+                    "inverse-primary": "#ffb3ad",
+                    "on-primary-fixed": "#410003",
+                    "primary": "#930011",
+                    "primary-container": "#c0001a",
+                    "on-surface-variant": "#5c3f3d",
+                    "on-tertiary-container": "#cfd9ec",
+                    "on-primary-fixed-variant": "#930011",
+                    "on-secondary-container": "#785d00",
+                    "secondary": "#755b00",
+                    "on-background": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "on-primary-container": "#ffcdc8",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-tertiary-fixed": "#121c2a",
+                    "background": "#f8f9fb",
+                    "surface-bright": "#f8f9fb",
+                    "secondary-fixed": "#ffe08f",
+                    "surface-container-high": "#e7e8ea",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#edeef0",
+                    "surface-variant": "#e1e2e4",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#e6c364",
+                    "outline-variant": "#e6bdb9",
+                    "tertiary-container": "#555f6f",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "container-margin": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .success-checkmark-animation {
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #ffe08f;
+            opacity: 0;
+            border-radius: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col items-center">
+<!-- TopAppBar Suppressed as per Destination Rule (Transaction/Success screen) -->
+<main class="w-full max-w-md px-container-margin py-xl flex flex-col items-center">
+<!-- Success State Header -->
+<section class="flex flex-col items-center mb-xl text-center">
+<div class="success-checkmark-animation relative bg-secondary-fixed p-6 rounded-full shadow-[0_4px_16px_0_rgba(117,91,0,0.15)] mb-md">
+<span class="material-symbols-outlined text-[64px] text-on-secondary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tighter">Order Confirmed!</h1>
+<p class="font-body-md text-on-surface-variant mt-xs">Your meal is being prepared with precision.</p>
+</section>
+<!-- Order Summary Card -->
+<section class="w-full bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_0_rgba(46,49,50,0.08)] p-md mb-lg">
+<div class="flex justify-between items-center border-b border-surface-container-high pb-md mb-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Total Paid</span>
+<span class="font-headline-md text-headline-md text-on-surface">$120.00</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Location</span>
+<span class="font-headline-md text-headline-md text-on-surface">Table 14</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant italic">8 Items Ordered</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</div>
+<!-- Quick Item List (Brief Summary) -->
+<ul class="space-y-sm mt-xs">
+<li class="flex justify-between items-start">
+<div class="flex items-start gap-sm">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A high-end, professionally plated gourmet beef carpaccio with truffle oil and micro-greens, set against a dark charcoal stone plate. The lighting is warm and dramatic, highlighting the rich red of the meat and the delicate textures of the garnish. The overall mood is upscale and sophisticated, aligning with a premium Genesis Eats catering experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVURfNkkIc6_kX81IbE09Xhw_vFjo-F7ZvXYULBDBDl1-Gv1nsmu8u3bKRD5TkBfqXsdxDUeLlk6sMnRhJKkSBXDRRXDOSGC9_C5spqgf0EM6CsQBjslKP4hwXqIga6_FYyTjveF13UzjcoimxEHLnI8QGezO3d0_2Ak3kMxyIgWxKiMSKyx6VdA8OSHdRUjZbuZQTzYqP3RB35n8UW75mz9tZAOVLNo8EUyGP2s5QZpHT1tOG683xeYCnZggViEj44mVXKtKNK1w"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Signature Wagyu Slider x2</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant italic">Medium Rare, No Onion</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">$38.00</span>
+</li>
+<li class="flex justify-between items-start">
+<div class="flex items-start gap-sm">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A vibrant, fresh artisanal salad with heirloom tomatoes, buffalo mozzarella, and a drizzle of balsamic glaze. The scene is bright and airy with high-key lighting that emphasizes the natural greens and reds of the fresh ingredients. The presentation is clean and modern, following an upscale casual hospitality aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtJ0wH8tx41jO-q6AdOTuWj6mcdWVDv-QE0wSvaRti9fcTojZzFqx6m1nZBMKvNPzK1hls9ilhmlXzf3UI0SKcsDjEOh6-kUuTIgeIk0_CQO3ZqsdSLAnze-vMk_xIq2PDBbKsl2scYjM0DEIWMYvNzKl4PN7GDtoY2AGdQOsRg5eSJRHLJnugeHSiNNBC6aT4919qxn9-seRmrvpIiKpyQGxP9pS1OKBrJs4na2YIhNqXfNKWcTOPiR1gcPqPfk01Dv2FRbq2POs"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Heirloom Caprese x1</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant italic">Extra Glaze</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">$18.00</span>
+</li>
+<li class="flex justify-between items-start">
+<div class="flex items-start gap-sm">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A luxurious, steaming hot gold-flecked espresso martini in a frosted crystal glass, garnished with three coffee beans. The background is a soft-focus upscale restaurant interior with warm gold accents and dark charcoal furniture. The lighting is intimate and elegant, creating a sense of celebration and warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdOITBI1ZlTGq_nhrT5OXy3bCGXmjDmJpuI8sMei2CZGlhWS8bm7Ejwf5gOzNVHMYngsSsPol_pBALgI4pru5afZb0aOKKo4h9PaP1L9UGyxMG1RPwoAAeZvqXMS4ZiMdZOhg5kBi6SbuUXLcrZlyKDLV7l1pJj6g4CpjgeysLi5jHxMZ_Y1ddnHlrQfaHT7tNVZS7vopwTccy4rySxfVnAT8451SEljTSvhqA7ZGVwnO_wQkY9Xtz5BRwQuY2uAsz0dffYzy1CC4"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Gold Label Martini x1</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant italic">Shaken, extra cold</p>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">$22.00</span>
+</li>
+<li class="pt-base border-t border-surface-container-high text-center">
+<button class="text-secondary font-label-md hover:underline">+ 4 more items</button>
+</li>
+</ul>
+</div>
+</section>
+<!-- Preparation Progress Teaser (Modern UI Pattern) -->
+<section class="w-full bg-surface-container-low rounded-xl p-md mb-xl flex items-center gap-md">
+<div class="relative w-12 h-12">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary transition-all duration-1000" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="90" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Chef is preparing your meal</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Estimated wait: 12-15 mins</p>
+</div>
+</section>
+<!-- Fixed Bottom Action Area -->
+<div class="w-full mt-auto">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed py-lg rounded-xl font-headline-sm text-headline-sm shadow-md hover:brightness-95 active:scale-95 transition-all duration-200 uppercase tracking-tight flex items-center justify-center gap-base">
+                Done
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-md">A receipt has been sent to your registered email.</p>
+</div>
+</main>
+<!-- Confetti Script for a bit of celebration -->
+<script>
+        function createConfetti() {
+            const container = document.body;
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = ['#ffe08f', '#930011', '#fed977'][Math.floor(Math.random() * 3)];
+                confetti.style.opacity = Math.random();
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                container.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: `translate3d(0, 0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate3d(${(Math.random() - 0.5) * 200}px, 100vh, 0) rotate(${Math.random() * 1000}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 3000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)',
+                    delay: Math.random() * 500
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Trigger on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(createConfetti, 300);
+        });
+    </script>
+</body></html>

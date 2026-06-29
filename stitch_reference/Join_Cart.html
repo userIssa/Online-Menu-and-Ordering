@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join Cart | GENESIS EATS</title>
+<!-- Google Fonts: Manrope for Brand Consistency -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Shared Style Guidance Integration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3132",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#fed977",
+                    "error-container": "#ffdad6",
+                    "outline": "#916f6c",
+                    "surface-dim": "#d9dadc",
+                    "on-secondary-fixed-variant": "#584400",
+                    "tertiary": "#3d4757",
+                    "on-tertiary-fixed-variant": "#3d4756",
+                    "surface-container-low": "#f3f4f6",
+                    "tertiary-fixed": "#d9e3f6",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc7d9",
+                    "surface-tint": "#c0001a",
+                    "primary-fixed": "#ffdad6",
+                    "inverse-primary": "#ffb3ad",
+                    "on-primary-fixed": "#410003",
+                    "primary": "#930011",
+                    "primary-container": "#c0001a",
+                    "on-surface-variant": "#5c3f3d",
+                    "on-tertiary-container": "#cfd9ec",
+                    "on-primary-fixed-variant": "#930011",
+                    "on-secondary-container": "#785d00",
+                    "secondary": "#755b00",
+                    "on-background": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "on-primary-container": "#ffcdc8",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-tertiary-fixed": "#121c2a",
+                    "background": "#f8f9fb",
+                    "surface-bright": "#f8f9fb",
+                    "secondary-fixed": "#ffe08f",
+                    "surface-container-high": "#e7e8ea",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#edeef0",
+                    "surface-variant": "#e1e2e4",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#e6c364",
+                    "outline-variant": "#e6bdb9",
+                    "tertiary-container": "#555f6f",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "container-margin": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrim-blur {
+            backdrop-filter: blur(8px);
+            background-color: rgba(25, 28, 30, 0.4);
+        }
+        .input-focus-gold:focus {
+            outline: none;
+            border: 1px solid #755b00; /* Gold brand accent */
+            box-shadow: 0 0 0 1px #755b00;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen relative overflow-hidden">
+<!-- Background Content Canvas (Simulated Dashboard) -->
+<main class="w-full h-screen p-container-margin md:p-xl flex flex-col gap-xl">
+<header class="flex justify-between items-center">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tighter">GENESIS EATS</h1>
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</header>
+<!-- Bento Grid Placeholder for Background Context -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md opacity-40 select-none pointer-events-none">
+<div class="col-span-1 md:col-span-2 h-48 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 p-md">
+<div class="h-4 w-32 bg-surface-container-high rounded mb-4"></div>
+<div class="h-24 w-full bg-surface-container rounded-lg"></div>
+</div>
+<div class="h-48 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 p-md">
+<div class="h-4 w-24 bg-surface-container-high rounded mb-4"></div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="h-16 bg-surface-container rounded"></div>
+<div class="h-16 bg-surface-container rounded"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-gutter scrim-blur transition-opacity duration-300" id="modal-container">
+<!-- Join Cart Modal Card -->
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl shadow-[0_16px_32px_rgba(46,49,50,0.12)] p-xl flex flex-col gap-xl transform scale-100 transition-transform duration-300">
+<!-- Header -->
+<div class="flex flex-col gap-xs text-center">
+<div class="mx-auto w-16 h-16 bg-secondary-fixed/30 rounded-full flex items-center justify-center mb-base">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">group_add</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Join a Cart</h2>
+<p class="font-body-md text-on-surface-variant px-md">Collaborate with your team or family by entering a shared cart code.</p>
+</div>
+<!-- Form Fields -->
+<form class="flex flex-col gap-lg" id="join-cart-form" onsubmit="event.preventDefault();">
+<!-- Join Code Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant ml-xs" for="join-code">Join Code</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant/60">pin</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-md pl-12 pr-md font-headline-sm text-headline-sm tracking-[0.25em] text-center placeholder:text-on-surface-variant/30 placeholder:tracking-normal placeholder:font-body-md input-focus-gold transition-all" id="join-code" maxlength="6" placeholder="Enter 6-digit code" type="text"/>
+</div>
+</div>
+<!-- Name Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant ml-xs" for="user-name">Your Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant/60">badge</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg py-md pl-12 pr-md font-body-md text-on-surface placeholder:text-on-surface-variant/30 input-focus-gold transition-all" id="user-name" placeholder="e.g. Alex Henderson" type="text"/>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-bold py-md rounded-lg shadow-sm hover:bg-secondary transition-all active:scale-95 duration-100 flex items-center justify-center gap-base" type="submit">
+<span class="font-label-md text-label-md uppercase tracking-wider">Join Cart</span>
+<span class="material-symbols-outlined text-md">arrow_forward</span>
+</button>
+<!-- Secondary/Cancel Action -->
+<button class="w-full bg-transparent text-primary font-bold py-sm rounded-lg border-2 border-primary/10 hover:bg-primary-fixed/20 transition-colors duration-200" onclick="window.history.back();" type="button">
+<span class="font-label-md text-label-md uppercase tracking-wider">Cancel</span>
+</button>
+</form>
+<!-- Decorative Visual Element (Low weight, brand aligned) -->
+<div class="flex items-center justify-center gap-sm pt-base opacity-20">
+<div class="h-[1px] flex-1 bg-outline"></div>
+<span class="material-symbols-outlined text-on-surface-variant">restaurant</span>
+<div class="h-[1px] flex-1 bg-outline"></div>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputCode = document.getElementById('join-code');
+            const submitBtn = document.querySelector('button[type="submit"]');
+
+            // Restrict Join Code to numeric only for UX
+            inputCode.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                
+                // Add a subtle tactile pulse if they hit 6 digits
+                if (e.target.value.length === 6) {
+                    inputCode.classList.add('ring-2', 'ring-secondary-fixed');
+                } else {
+                    inputCode.classList.remove('ring-2', 'ring-secondary-fixed');
+                }
+            });
+
+            // Smooth entry animation for the modal
+            const modal = document.querySelector('#modal-container > div');
+            modal.style.opacity = '0';
+            modal.style.transform = 'translateY(20px) scale(0.95)';
+            
+            requestAnimationFrame(() => {
+                modal.style.transition = 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                modal.style.opacity = '1';
+                modal.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body></html>

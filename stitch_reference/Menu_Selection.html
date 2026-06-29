@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu | GENESIS EATS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3132",
+                    "surface": "#f8f9fb",
+                    "secondary-container": "#fed977",
+                    "error-container": "#ffdad6",
+                    "outline": "#916f6c",
+                    "surface-dim": "#d9dadc",
+                    "on-secondary-fixed-variant": "#584400",
+                    "tertiary": "#3d4757",
+                    "on-tertiary-fixed-variant": "#3d4756",
+                    "surface-container-low": "#f3f4f6",
+                    "tertiary-fixed": "#d9e3f6",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc7d9",
+                    "surface-tint": "#c0001a",
+                    "primary-fixed": "#ffdad6",
+                    "inverse-primary": "#ffb3ad",
+                    "on-primary-fixed": "#410003",
+                    "primary": "#930011",
+                    "primary-container": "#c0001a",
+                    "on-surface-variant": "#5c3f3d",
+                    "on-tertiary-container": "#cfd9ec",
+                    "on-primary-fixed-variant": "#930011",
+                    "on-secondary-container": "#785d00",
+                    "secondary": "#755b00",
+                    "on-background": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb3ad",
+                    "on-primary-container": "#ffcdc8",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-tertiary-fixed": "#121c2a",
+                    "background": "#f8f9fb",
+                    "surface-bright": "#f8f9fb",
+                    "secondary-fixed": "#ffe08f",
+                    "surface-container-high": "#e7e8ea",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#edeef0",
+                    "surface-variant": "#e1e2e4",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#e6c364",
+                    "outline-variant": "#e6bdb9",
+                    "tertiary-container": "#555f6f",
+                    "on-surface": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "container-margin": "20px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-md": ["Manrope"],
+                    "display-lg-mobile": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .premium-card {
+            box-shadow: 0 4px 16px 0 rgba(46, 49, 50, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .premium-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px 0 rgba(46, 49, 50, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-20 bg-primary shadow-sm">
+<div class="flex items-center gap-4">
+<button class="text-on-primary transition-transform active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tighter text-on-primary">GENESIS EATS</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-primary transition-transform active:scale-95 duration-100 relative">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-32 px-container-margin">
+<!-- Category Navigation -->
+<nav class="flex items-center gap-6 overflow-x-auto hide-scrollbar py-4 mb-xl sticky top-20 bg-surface z-40">
+<button class="flex-shrink-0 text-secondary font-bold border-b-2 border-secondary px-2 py-1 transition-colors duration-200 hover:text-secondary-fixed">
+<span class="font-label-md text-label-md">Starters</span>
+</button>
+<button class="flex-shrink-0 text-on-surface-variant/80 px-2 py-1 transition-colors duration-200 hover:text-secondary">
+<span class="font-label-md text-label-md">Mains</span>
+</button>
+<button class="flex-shrink-0 text-on-surface-variant/80 px-2 py-1 transition-colors duration-200 hover:text-secondary">
+<span class="font-label-md text-label-md">Drinks</span>
+</button>
+<button class="flex-shrink-0 text-on-surface-variant/80 px-2 py-1 transition-colors duration-200 hover:text-secondary">
+<span class="font-label-md text-label-md">Desserts</span>
+</button>
+</nav>
+<!-- Menu Header -->
+<header class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-1">Our Signature Selection</h2>
+<p class="text-on-surface-variant font-body-md">Handcrafted dishes using seasonal ingredients.</p>
+</header>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="premium-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col group">
+<div class="relative aspect-[2/1] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A gourmet presentation of truffle risotto in a sleek, wide-rimmed porcelain bowl. The risotto is creamy with visible black truffle shavings and a drizzle of golden olive oil. The scene is lit with warm, soft overhead gallery lighting in a high-end restaurant setting, using a color palette of ivory, rich browns, and deep gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq6ZL9qTRDa-PqJh92bZo0fisQ5npW15h-PFW-eHbuP5INYnVXyayALwxl9zgA4gyW48x68_tZQzGy3dJw0-oPdHBwM_ORaqJBTnKjH4bDml0gZxdZ88x9nAX0MhtyAwENh90IE9H3_1X6li_kE_ZTldIP0SvOmfN0mUdvLS19jrGyMVuQbWO5RtK19sI_DJ2UwQvY7lzq78dp7McijENu8-0Yelm13EOWnOCEZgUU9RaAEIvQZ79nAl556oDh3ymNKWAR8wbebpE"/>
+<div class="absolute top-2 right-2">
+<span class="bg-surface-container-low/90 backdrop-blur-sm text-on-surface-variant px-2 py-1 rounded font-label-sm text-label-sm">Vegan</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Truffle Risotto</h3>
+<span class="font-bold text-primary font-body-lg">$28</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-lg line-clamp-2">Arborio rice slow-cooked with seasonal black truffles and 24-month aged parmesan.</p>
+<div class="mt-auto">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 duration-100 hover:bg-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-label-md text-label-md">Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="premium-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col group">
+<div class="relative aspect-[2/1] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A vibrant salad of heirloom tomatoes and burrata cheese, drizzled with aged balsamic glaze and topped with fresh basil. The background is a clean white marble surface with soft natural light streaming in, emphasizing the deep reds of the tomatoes and the creamy white of the cheese. The mood is fresh and upscale casual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-g8UB1D85pYVI9OiX_LEgVDJNi3rJVqGSttKCi4XqUcvw5tr4YJqEhzfK58zydzynsz1BNkGeiQmSyOZQl9x3o2C1CsNLvJvIUkBKtvnWjQRauomDO_IdI6XAndi1ZLRypWPOeAlYhCS9uX5VzqXaO1nD3D5QO4iEqAX62yMxHNGxt2hT_ons65au616PQC41bhty2-ylWz-dxyAKITy9ypvUQaV5EJ5XioYDsAkgPXFM_0U8gRO71Cxc-fUMd1sEIIW4mryPyRc"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Heritage Burrata</h3>
+<span class="font-bold text-primary font-body-lg">$22</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-lg line-clamp-2">Fresh burrata from Puglia with heritage tomatoes and cold-pressed basil oil.</p>
+<div class="mt-auto">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 duration-100 hover:bg-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-label-md text-label-md">Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="premium-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col group">
+<div class="relative aspect-[2/1] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Thinly sliced Wagyu beef carpaccio arranged in a radial pattern on a dark slate plate, garnished with capers, arugula, and microgreens. Soft directional lighting highlights the marbled texture of the premium beef. The aesthetic is sophisticated and precise, featuring deep charcoal tones contrasted with vibrant greens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8LVO-ePpWt22XMFzJFRYYK20Ap6wB_IOzqowrhbbRNCCiqqdiuPQ30W36R69URyf2jnSW77-8cAGF7qylbyYUGB7nYoIcr3Mw4hWOvvDeZOkG40JDrkrFY2gnDndtGbbtZ8NisjNin0RE94rEYvwbJakgxRpYrBPXDBA9F_I5mhNz9cbKH8-zJmLktUdiyA_ipDdcydxDhVsp6eMbl_sKQ-d5iq5QvGDhvxuAbK4tKYbGChmboW2ST84TbLwodlBDEHp4jGITInM"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Wagyu Carpaccio</h3>
+<span class="font-bold text-primary font-body-lg">$34</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-lg line-clamp-2">Thinly sliced Grade A5 Wagyu, caper berries, and a lemon-mustard vinaigrette.</p>
+<div class="mt-auto">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 duration-100 hover:bg-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-label-md text-label-md">Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="premium-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col group">
+<div class="relative aspect-[2/1] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A delicate seafood crudo featuring scallops and yellowtail tuna, garnished with radish slices and citrus zest. The plate is artisanal ceramic in a light grey hue. Ambient, soft-focus lighting creates a calm, high-end atmosphere. The colors are muted pastels with bright citrus pops of orange and lime." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChvw0HYmxpxg1yudMmG17MfZTfFrbUThelD0Ke3rjGU-Is43Rbau6eTrUeyG-Ers3Xv6otG-D7D_5tTqCG6mcUtKmDtYmYLQ_YRm80Dyy2ZreWQSLH89CmNmZ-6afAi1kz4S07RQAABHg_SyhxhszAJkF2Fl9LVR8e4fS8i0AP0Y-bZrOOe3GeJbEkH7CZsG80uCE4yREWyGkkZ17TfJQGPiwXNW2wbW0VolfPM4jvkIifkKpXwzGAtTne8vX0aQyWeF-YSvnb1h4"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Seafood Crudo</h3>
+<span class="font-bold text-primary font-body-lg">$26</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-lg line-clamp-2">Sustainably sourced yellowtail and scallops with citrus zest and chili oil.</p>
+<div class="mt-auto">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 duration-100 hover:bg-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-label-md text-label-md">Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="premium-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col group">
+<div class="relative aspect-[2/1] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A stack of golden-brown pan-seared gnocchi tossed in a sage and brown butter sauce, served on a shallow matte black plate. Tiny crispy sage leaves are scattered on top. The mood is cozy yet elegant, with soft side-lighting emphasizing the texture of the gnocchi. A palette of gold, sage green, and deep charcoal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDtNIIJFfkbSU1qSbwomWxHGb7bhFQHVEgvZ2jcvr1P-NPQGJ5QeuF2dOqAh3RnHGxxKJgUdjw1TGv99DWbuTbW0ungSwqh3zUfULTNfHrn4UPFgPwPSnTK35f9zsYNt1wvEqibHdVZZt-2F4Y6qgXutZdUX3fe8G_q3SitJQAInZNbioHbpjr9TlDTJTGhC0b7i21zR8A4MncS9DxELKH7QsxSGU5BKspx6-SpbXsl3nyxECfrAV_jfehnf_xwjpMrxcbMXJjGG0"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sage Gnocchi</h3>
+<span class="font-bold text-primary font-body-lg">$21</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-lg line-clamp-2">Hand-rolled potato gnocchi with brown butter, sage, and roasted hazelnuts.</p>
+<div class="mt-auto">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 duration-100 hover:bg-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-label-md text-label-md">Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="premium-card bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col group">
+<div class="relative aspect-[2/1] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Crispy calamari rings served in a small wire basket lined with parchment paper, accompanied by a lemon wedge and a small bowl of spicy marinara sauce. The lighting is bright and crisp, showcasing the golden texture of the batter. The scene feels like a modern, upscale waterfront bistro with clean lines and airy vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWkLsgWjmfuqLYZlEqIChwPm5gMKZQVLSvgu1gH4iHtHI_PUIyNNuzp7nzsiJe-vNAXQR9_Vyn-c99f64pwCNNzMrKax5hJnpdTSLw295W4b63syAXjjNrurhay_KVdqTCr8CuxpaGuYWcz8EEGeI9Nd6VnLHmaCsSpxLawlHuB6c_d-dL9qIbK78f54F1_JjDKKZByuEu2vNI66zHY8ayGzWztr81p-6yG51_QmHCrt5U8eSHV_CghndFaxWGMEj_CcdkTqhswCM"/>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Crispy Calamari</h3>
+<span class="font-bold text-primary font-body-lg">$19</span>
+</div>
+<p class="text-on-surface-variant font-body-md mb-lg line-clamp-2">Lightly battered squid served with a spicy roasted red pepper aioli.</p>
+<div class="mt-auto">
+<button class="w-full bg-secondary-fixed text-on-secondary-fixed font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 duration-100 hover:bg-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-label-md text-label-md">Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Cart) -->
+<button class="fixed bottom-24 right-container-margin w-16 h-16 bg-secondary-fixed rounded-full shadow-lg flex items-center justify-center transition-all active:scale-90 duration-200 z-50">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[32px]" data-icon="shopping_cart">shopping_cart</span>
+<div class="absolute -top-1 -right-1 bg-primary text-on-primary w-6 h-6 rounded-full flex items-center justify-center font-label-sm text-label-sm border-2 border-surface">
+            2
+        </div>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface shadow-[0_-4px_16px_0_rgba(46,49,50,0.08)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-sm text-label-sm">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm">Admin</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions for adding items to cart
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Add to Cart')) {
+                button.addEventListener('click', function() {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = `
+                        <span class="material-symbols-outlined text-[20px]" data-icon="check">check</span>
+                        <span class="font-label-md text-label-md">Added</span>
+                    `;
+                    this.classList.remove('bg-secondary-fixed');
+                    this.classList.add('bg-primary', 'text-on-primary');
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.classList.remove('bg-primary', 'text-on-primary');
+                        this.classList.add('bg-secondary-fixed');
+                    }, 2000);
+                });
+            }
+        });
+
+        // Category Tab switching logic
+        const tabs = document.querySelectorAll('nav:not(.fixed) button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('text-secondary', 'font-bold', 'border-b-2', 'border-secondary');
+                    t.classList.add('text-on-surface-variant/80');
+                });
+                tab.classList.add('text-secondary', 'font-bold', 'border-b-2', 'border-secondary');
+                tab.classList.remove('text-on-surface-variant/80');
+            });
+        });
+    </script>
+</body></html>
